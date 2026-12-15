@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean &amp; Brew — Specialty Coffee House</title>
+  <meta name="description" content="Bean & Brew is a cozy specialty coffee house serving freshly roasted coffee, homemade pastries and warm conversations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo">☕ Bean<span>&amp;</span>Brew</a>
+
+      <nav class="nav" id="nav">
+        <a href="#about" class="nav__link">About</a>
+        <a href="#menu" class="nav__link">Menu</a>
+        <a href="#reviews" class="nav__link">Reviews</a>
+        <a href="#contact" class="nav__link">Contact</a>
+        <a href="#contact" class="btn btn--small">Book a table</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <div class="hero__text reveal">
+        <p class="hero__status" id="openStatus">Checking opening hours…</p>
+        <h1>Freshly roasted coffee, <em>made with love</em></h1>
+        <p class="hero__lead">Small-batch beans, hand-crafted drinks and homemade pastries — your daily ritual starts here.</p>
+        <div class="hero__actions">
+          <a href="#menu" class="btn">Explore menu</a>
+          <a href="#about" class="btn btn--ghost">Our story</a>
+        </div>
+      </div>
+      <div class="hero__cup reveal" aria-hidden="true">
+        <div class="steam"><span></span><span></span><span></span></div>
+        <div class="cup"></div>
+        <div class="saucer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats">
+    <div class="container stats__grid">
+      <div class="stat reveal"><span class="stat__num" data-target="12">0</span><p>Years of brewing</p></div>
+      <div class="stat reveal"><span class="stat__num" data-target="25">0</span><p>Coffee varieties</p></div>
+      <div class="stat reveal"><span class="stat__num" data-target="150">0</span><p>Cups served daily</p></div>
+      <div class="stat reveal"><span class="stat__num" data-target="4800">0</span><p>Happy guests</p></div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="section about" id="about">
+    <div class="container about__grid">
+      <div class="about__visual reveal" aria-hidden="true">
+        <div class="about__card about__card--1">🌱<span>Ethically sourced</span></div>
+        <div class="about__card about__card--2">🔥<span>Roasted in-house</span></div>
+        <div class="about__card about__card--3">🥐<span>Baked every morning</span></div>
+      </div>
+      <div class="about__text reveal">
+        <p class="eyebrow">Our story</p>
+        <h2>A little place with a big love for coffee</h2>
+        <p>Bean &amp; Brew started in 2014 as a tiny corner kiosk with one espresso machine and a dream. Today we roast our own beans, sourced directly from farmers in Ethiopia, Colombia and Brazil.</p>
+        <p>We believe a great cup of coffee is more than a drink — it's a moment to slow down, meet friends and enjoy the simple things.</p>
+        <ul class="checklist">
+          <li>Single-origin &amp; seasonal blends</li>
+          <li>Plant-based milk at no extra cost</li>
+          <li>Free Wi-Fi and cozy work corners</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Menu ===== -->
+  <section class="section menu" id="menu">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">What we serve</p>
+        <h2>Our Menu</h2>
+      </div>
+
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="coffee">Coffee</button>
+        <button class="tab" data-filter="tea">Tea &amp; more</button>
+        <button class="tab" data-filter="food">Food</button>
+      </div>
+
+      <div class="menu__grid" id="menuGrid"><!-- filled by script.js --></div>
+
+      <div class="order reveal" id="order">
+        <div>
+          <strong>Your order:</strong>
+          <span id="orderCount">0 items</span>
+        </div>
+        <div class="order__total">Total: <span id="orderTotal">$0.00</span></div>
+        <button class="btn btn--small btn--ghost" id="orderClear">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews ===== -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">Testimonials</p>
+        <h2>What our guests say</h2>
+      </div>
+
+      <div class="slider reveal">
+        <button class="slider__btn" id="prev" aria-label="Previous review">‹</button>
+        <div class="slider__track" id="sliderTrack">
+          <blockquote class="review active">
+            <p>"The best flat white in town. Cozy atmosphere and the staff always remember my order!"</p>
+            <cite>— Emma W.</cite>
+          </blockquote>
+          <blockquote class="review">
+            <p>"I come here to work every Friday. Great Wi-Fi, quiet corners and amazing cinnamon rolls."</p>
+            <cite>— Daniel K.</cite>
+          </blockquote>
+          <blockquote class="review">
+            <p>"You can really taste the difference with their fresh roast. The Ethiopian pour-over is a must."</p>
+            <cite>— Sophia L.</cite>
+          </blockquote>
+        </div>
+        <button class="slider__btn" id="next" aria-label="Next review">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="section contact" id="contact">
+    <div class="container contact__grid">
+      <div class="contact__info reveal">
+        <p class="eyebrow">Visit us</p>
+        <h2>Come say hello</h2>
+        <p>📍 21 Roast Street, Coffee Town</p>
+        <p>📞 <a href="tel:+10000000000">+1 (000) 000-0000</a></p>
+        <p>✉️ <a href="mailto:hello@beanandbrew.com">hello@beanandbrew.com</a></p>
+
+        <table class="hours">
+          <tr><td>Monday – Friday</td><td>7:00 – 21:00</td></tr>
+          <tr><td>Saturday</td><td>8:00 – 22:00</td></tr>
+          <tr><td>Sunday</td><td>9:00 – 20:00</td></tr>
+        </table>
+      </div>
+
+      <form class="form reveal" id="bookingForm" novalidate>
+        <h3>Book a table</h3>
+        <div class="form__row">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name">
+          <small class="error"></small>
+        </div>
+        <div class="form__row">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com">
+          <small class="error"></small>
+        </div>
+        <div class="form__split">
+          <div class="form__row">
+            <label for="date">Date</label>
+            <input type="date" id="date">
+            <small class="error"></small>
+          </div>
+          <div class="form__row">
+            <label for="guests">Guests</label>
+            <select id="guests">
+              <option>1</option><option selected>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6+</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--full">Reserve</button>
+        <p class="form__success" id="formSuccess"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="logo">☕ Bean<span>&amp;</span>Brew</a>
+      <p>&copy; <span id="year"></span> Bean &amp; Brew. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
